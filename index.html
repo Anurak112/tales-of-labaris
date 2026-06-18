@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tales of Labaris — Full Detail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1a120b;
+    --bg2:#241710;
+    --card:#2c1d12;
+    --card2:#33231600;
+    --line:#5a3a22;
+    --cream:#f6ead6;
+    --ochre:#e3b873;
+    --ember:#ff5b2e;
+    --ember2:#ff8a3d;
+    --rose:#e88a8a;
+    --muted:#bda283;
+    --shadow:0 18px 40px rgba(0,0,0,.55);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(1200px 600px at 80% -10%, #3a2412 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, #2a1a10 0%, transparent 55%),
+      var(--bg);
+    color:var(--cream);
+    font-family:'Sarabun',system-ui,sans-serif;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:90px 0 60px;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(600px 300px at 50% 0%, rgba(255,91,46,.18), transparent 70%);
+    pointer-events:none;
+  }
+  .badge{
+    display:inline-block;font-family:'Cinzel',serif;letter-spacing:.35em;
+    font-size:12px;color:var(--ember2);text-transform:uppercase;
+    border:1px solid var(--line);border-radius:999px;padding:7px 18px;margin-bottom:22px;
+    background:rgba(255,138,61,.06);
+  }
+  .hero h1{
+    font-family:'Cinzel',serif;font-weight:700;
+    font-size:clamp(38px,7vw,76px);line-height:1.05;
+    background:linear-gradient(180deg,#fff2dc,#e3b873 55%,#ff7a3d);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 2px 30px rgba(255,91,46,.15);
+  }
+  .hero .tagline{color:var(--ochre);font-size:clamp(15px,2.4vw,20px);margin-top:14px;font-style:italic}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
+  .chip{
+    font-size:13px;background:var(--card);border:1px solid var(--line);
+    border-radius:10px;padding:8px 14px;color:var(--muted);
+  }
+  .chip b{color:var(--cream);font-weight:600}
+
+  .stats{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:34px}
+  .stat{
+    background:linear-gradient(180deg,var(--card),#21140c);
+    border:1px solid var(--line);border-radius:16px;padding:18px 26px;min-width:120px;
+    box-shadow:var(--shadow);
+  }
+  .stat .n{font-family:'Cinzel',serif;font-size:34px;color:var(--ember2);line-height:1}
+  .stat .l{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+
+  /* ---------- NAV ---------- */
+  nav.toc{
+    position:sticky;top:0;z-index:50;
+    background:rgba(20,13,8,.86);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.toc .wrap{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:12px 22px}
+  nav.toc a{
+    font-size:13px;letter-spacing:.05em;color:var(--muted);text-decoration:none;
+    padding:7px 14px;border-radius:8px;transition:.2s;
+  }
+  nav.toc a:hover{color:var(--cream);background:var(--card)}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:64px 0}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:34px;flex-wrap:wrap}
+  .sec-head h2{
+    font-family:'Cinzel',serif;font-size:clamp(26px,4vw,40px);font-weight:700;color:var(--cream);
+  }
+  .sec-head .kicker{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--ember2)}
+  .sec-head .count{margin-left:auto;color:var(--muted);font-size:14px}
+  .sec-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);min-width:40px}
+
+  /* ---------- STORY ---------- */
+  .story-card{
+    background:linear-gradient(180deg,var(--card),#1f130b);
+    border:1px solid var(--line);border-radius:20px;padding:34px;box-shadow:var(--shadow);
+  }
+  .story-card p{color:#ecdcc2;margin-bottom:16px;font-size:16.5px}
+  .story-card p:last-child{margin-bottom:0}
+  .drop::first-letter{
+    font-family:'Cinzel',serif;font-size:58px;float:left;line-height:.8;
+    padding:6px 12px 0 0;color:var(--ember);
+  }
+  .beats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:26px}
+  .beat{background:#21140c;border:1px solid var(--line);border-left:3px solid var(--ember);border-radius:12px;padding:16px}
+  .beat .t{color:var(--ember2);font-weight:600;font-size:14px;margin-bottom:4px}
+  .beat .d{color:var(--muted);font-size:13.5px}
+
+  /* ---------- GRID CARDS ---------- */
+  .grid{display:grid;gap:20px}
+  .grid.chars{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+  .grid.scenes{grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}
+  .grid.items{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+
+  .card{
+    background:linear-gradient(180deg,var(--card),#1d120a);
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    box-shadow:var(--shadow);transition:transform .25s,border-color .25s;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-5px);border-color:var(--ember)}
+  .card .imgwrap{position:relative;overflow:hidden;background:#150d07}
+  .card.char .imgwrap{aspect-ratio:1/1}
+  .card.scene .imgwrap{aspect-ratio:9/12}
+  .card.item .imgwrap{aspect-ratio:1/1}
+  .card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+  .card:hover img{transform:scale(1.05)}
+  .card .body{padding:16px 16px 18px}
+  .card .name{font-family:'Cinzel',serif;font-size:18px;color:var(--cream);margin-bottom:8px}
+  .card .desc{font-size:13.5px;color:var(--muted);line-height:1.55}
+  .tag{
+    position:absolute;top:10px;left:10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    background:rgba(20,13,8,.82);border:1px solid var(--line);color:var(--ember2);
+    padding:4px 9px;border-radius:7px;backdrop-filter:blur(4px);
+  }
+  .tag.tod{left:auto;right:10px;color:var(--rose)}
+
+  /* ---------- SHOTS / STORYBOARD ---------- */
+  .shots{display:grid;gap:26px}
+  .shot{
+    display:grid;grid-template-columns:280px 1fr;gap:0;
+    background:linear-gradient(180deg,var(--card),#1d120a);
+    border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);
+  }
+  .shot .sb{position:relative;background:#140c06}
+  .shot .sb img{width:100%;height:100%;object-fit:cover;display:block;min-height:260px}
+  .shot .num{
+    position:absolute;top:12px;left:12px;width:42px;height:42px;border-radius:50%;
+    display:grid;place-items:center;font-family:'Cinzel',serif;font-size:18px;color:#1a120b;
+    background:linear-gradient(180deg,var(--ember2),var(--ember));box-shadow:0 4px 14px rgba(255,91,46,.5);
+  }
+  .shot .info{padding:24px 26px;display:flex;flex-direction:column}
+  .shot .preset{font-size:16px;color:#f1e2c9;margin-bottom:14px;font-weight:600}
+  .shot .prompt{font-size:13.5px;color:var(--muted);line-height:1.6;border-left:2px solid var(--line);padding-left:14px;margin-bottom:16px}
+  .shot .refs{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+  .ref{font-size:11.5px;padding:4px 10px;border-radius:7px;border:1px solid var(--line);background:#21140c}
+  .ref.c{color:#ffd9a0}.ref.s{color:#9fd0ff}.ref.i{color:#b6f0b6}
+  .status{align-self:flex-start;margin-bottom:12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:#9be29b;background:rgba(80,200,120,.1);border:1px solid #2f5a37;padding:4px 10px;border-radius:999px}
+
+  footer{border-top:1px solid var(--line);padding:40px 0 60px;text-align:center;color:var(--muted);font-size:13px}
+  footer a{color:var(--ember2)}
+
+  @media(max-width:680px){
+    .shot{grid-template-columns:1fr}
+    .shot .sb img{min-height:0;aspect-ratio:9/12}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">SiamShort · Seedance Film</span>
+    <h1>Tales of Labaris</h1>
+    <p class="tagline">นิทานเทพแห่งลาบาริส — การเดินทางตามหาแม่ ข้ามสามดินแดนเวทมนตร์</p>
+    <div class="meta-row">
+      <span class="chip">Genre: <b>Animation</b></span>
+      <span class="chip">Style: <b>Papercut Geometric Fairytale</b></span>
+      <span class="chip">Ratio: <b>9:16</b></span>
+      <span class="chip">Camera: <b>ARRI Alexa · Anamorphic 50mm</b></span>
+      <span class="chip">Look: <b>Cinematic Manhwa Depth</b></span>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">11</div><div class="l">Characters</div></div>
+      <div class="stat"><div class="n">7</div><div class="l">Scenes</div></div>
+      <div class="stat"><div class="n">5</div><div class="l">Items</div></div>
+      <div class="stat"><div class="n">1</div><div class="l">Chapter</div></div>
+      <div class="stat"><div class="n">12</div><div class="l">Shots</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#story">เนื้อเรื่อง</a>
+    <a href="#characters">ตัวละคร</a>
+    <a href="#scenes">ฉาก</a>
+    <a href="#items">ไอเท็ม</a>
+    <a href="#storyboard">สตอรีบอร์ด</a>
+  </div>
+</nav>
+
+<!-- ===== STORY ===== -->
+<section id="story">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Synopsis</span>
+      <h2>เนื้อเรื่องโดยสรุป</h2>
+    </div>
+    <div class="story-card">
+      <p class="drop">ณ ดินแดนสวรรค์ <b>ลาบาริส (Labaris)</b> ครอบครัวเทพอยู่พร้อมหน้า — <b>King Malkin</b> เทพราชาผู้สวมหนังเสือ, <b>Cattle Queen</b> ราชินีผู้อ่อนโยน และลูกทั้งสี่ คือ Aiden, ฝาแฝด Dylan กับ Saya และ Bayu เจ้าตัวเล็ก จนวันหนึ่งราชินีผู้เป็นแม่กลับสลายหายไปกับสายลมและกลีบดอกไม้สีแดง</p>
+      <p>King Malkin ออกเดินทางข้าม <b>แม่น้ำไม่สิ้นสุด (Endless River)</b> เพื่อตามหาภรรยา ทิ้งลูกๆ ไว้เบื้องหลัง แต่ด้วยหัวใจที่กล้าหาญ ลูกทั้งสี่จึงตัดสินใจออกตามหาแม่ด้วยตัวเอง โดยมุ่งเข้าสู่ <b>ป่าดำ (Black Forest)</b> อันลึกลับ</p>
+      <p>ในป่า พวกเขาได้พบ <b>Gwydion</b> พ่อมดยักษ์ผู้ชี้ทางสามดินแดนเวทมนตร์ และสองจิ้งจอกนักดนตรี <b>TubaFox</b> กับ <b>FluteFox</b> ที่บรรเลงนำทาง Bayu เป่า <b>Lapin Horn</b> เรียกฝูงกระต่ายเขาให้ทุกคนขี่ข้ามแม่น้ำเชี่ยวกราก</p>
+      <p>เมื่อถึง <b>ป่าวงกตไม่สิ้นสุด (Infinite Forest)</b> ยักษ์หินแดง <b>Laughing Stone</b> ผุดขึ้นขวางประตู Aiden แปลงร่างเป็น <b>Fire Eater</b> ร่ายคาถา "ไฟ-ลา-บา-รีส" เปิดประตูไฟ ภายในเขาวงกต เด็กๆ ต้องเอาตัวรอดจากการหลอกล่อ — Bayu ใช้ <b>หมากฝรั่งเวทมนตร์</b> สร้างฟองปกป้อง ส่วน Dylan กับ Saya เผชิญหน้า <b>Puffball Dragon</b> มังกรขนปุยด้วยเสียงดนตรี</p>
+      <p>ในที่สุด King Malkin กลับมาพร้อม Laughing Stone ที่สงบลง โอบกอดลูกๆ ด้วยความรัก และครอบครัวก็มุ่งหน้าต่อไป โดยมี <b>Labaris Gem</b> เรืองแสงนำทางสู่ปลายทาง — การได้พบแม่อีกครั้ง</p>
+
+      <div class="beats">
+        <div class="beat"><div class="t">องก์ 1 · บ้านเกิด</div><div class="d">ครอบครัวพร้อมหน้า → แม่หายตัว → พ่อออกตามหา</div></div>
+        <div class="beat"><div class="t">องก์ 2 · ป่าดำ</div><div class="d">ลูกๆ ออกเดินทาง พบพ่อมด ฝูงจิ้งจอก ข้ามแม่น้ำด้วยกระต่ายเขา</div></div>
+        <div class="beat"><div class="t">องก์ 3 · เขาวงกต</div><div class="d">ยักษ์หิน · ประตูไฟ · มังกรขนปุย · พลังของแต่ละคน</div></div>
+        <div class="beat"><div class="t">องก์ 4 · กลับมาพบกัน</div><div class="d">พ่อกลับมา ครอบครัวรวมตัว มุ่งสู่แม่ที่ปลายขอบฟ้า</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHARACTERS ===== -->
+<section id="characters">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Cast</span>
+      <h2>ตัวละคร</h2>
+      <span class="count">11 ตัวละคร</span>
+    </div>
+    <div class="grid chars" id="char-grid"></div>
+  </div>
+</section>
+
+<!-- ===== SCENES ===== -->
+<section id="scenes" style="background:linear-gradient(180deg,transparent,rgba(255,91,46,.04),transparent)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Locations</span>
+      <h2>ฉาก</h2>
+      <span class="count">7 ฉาก</span>
+    </div>
+    <div class="grid scenes" id="scene-grid"></div>
+  </div>
+</section>
+
+<!-- ===== ITEMS ===== -->
+<section id="items">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Props & Magic</span>
+      <h2>ไอเท็ม</h2>
+      <span class="count">5 ไอเท็ม</span>
+    </div>
+    <div class="grid items" id="item-grid"></div>
+  </div>
+</section>
+
+<!-- ===== STORYBOARD ===== -->
+<section id="storyboard" style="background:linear-gradient(180deg,transparent,rgba(255,91,46,.04),transparent)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Chapter 1 · Journey to the Infinite Forest</span>
+      <h2>สตอรีบอร์ด</h2>
+      <span class="count">12 ช็อต</span>
+    </div>
+    <div class="shots" id="shot-grid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--cream);font-family:'Cinzel',serif;letter-spacing:.1em">TALES OF LABARIS</b></p>
+    <p>Project <code>twCMBcskbRjMZFty</code> · สร้างด้วย SiamShort Studio · Seedance 2.0</p>
+    <p style="margin-top:8px"><a href="https://seedancewf-gskvrbmo.manus.space/project/twCMBcskbRjMZFty" target="_blank">เปิดในแอป SiamShort →</a></p>
+  </div>
+</footer>
+
+<script>
+const characters = [
+  {name:"King Malkin",role:"เทพราชา / พ่อ",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-balanced/1781766338470-xka8se.png",desc:"เทพราชาแห่งลาบาริส ร่างสูงใหญ่กำยำ ใบหน้าสง่างามดุดัน ผมเงินสยายปรก สวมเสื้อคลุมหนังเสือเปิดอก แฝงพลังวิญญาณเสือ โทนสีน้ำตาลอบอุ่นและส้ม"},
+  {name:"Cattle Queen",role:"ราชินี / แม่ผู้สูญหาย",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-balanced/1781766320878-yzbu64.png",desc:"เทพีราชินี แม่ผู้สูญหาย ผมยาวสีทองแดง ใบหน้าซีดสงบงดงาม สวมชุดคลุมสีขาวพลิ้วไหว อบอุ่นเปี่ยมความเป็นแม่ โทนครีมและกุหลาบ"},
+  {name:"Aiden",role:"ลูกชายคนโต / Fire Eater",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-balanced/1781766202955-h8l273.png",desc:"ลูกชายคนโต เด็กหนุ่มกล้าหาญ ผมแดงส้มยุ่ง สวมทูนิคนักผจญภัยสีกรมท่า หัวใจไฟ แปลงร่างเป็น Fire Eater ที่ห่อหุ้มด้วยเปลวเพลิงสีแดง"},
+  {name:"Dylan",role:"ฝาแฝด / นักดนตรี",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-balanced/1781766208700-neertx.png",desc:"ฝาแฝดชาย เด็กหนุ่มใจเย็นช่างคิด ผมสีน้ำตาลแดง สวมชุดสีกรมท่าเข้ม รักเสียงดนตรี เป่าขลุ่ย ฝาแฝดของ Saya"},
+  {name:"Saya",role:"ฝาแฝด / ลูกสาวคนเดียว",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-balanced/1781766342524-m9bd6j.png",desc:"ฝาแฝดหญิง ลูกสาวคนเดียว ผมยาวสีทองแดง ใบหน้าใจดีกล้าหาญ สวมชุดสีอ่อนพลิ้ว อ่อนโยนแต่กล้า เป็นคนแรกที่เข้าป่า ฝาแฝดของ Dylan"},
+  {name:"Bayu",role:"ลูกชายคนเล็ก",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-balanced/1781766411625-b01m73.png",desc:"ลูกชายคนเล็ก เด็กตัวจิ๋วขี้เล่น ผมสั้นสีเข้ม หน้ากลมไร้เดียงสา พกหมากฝรั่งเวทมนตร์ ช่างสงสัย มักขี่หลังพี่ๆ โทนสีน้ำตาลดิน"},
+  {name:"Gwydion the Wizard",role:"พ่อมดยักษ์ผู้ชี้ทาง",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-balanced/1781766403834-wj7pl7.png",desc:"พ่อมดโบราณร่างยักษ์ สูงตระหง่านสงบนิ่ง มือใหญ่แสดงอารมณ์ สวมเสื้อคลุมสีเขียวเข้มลายเถาวัลย์และงู ปราชญ์ผู้นำทางเด็กๆ โทนเขียวมอสและดิน"},
+  {name:"TubaFox",role:"จิ้งจอกนักดนตรี",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-balanced/1781766401747-8tgqda.png",desc:"จิ้งจอกส้มนักดนตรี รูปร่างเพรียวร่าเริง สวมเสื้อหางยาวสีดำ เป่าทูบา/แตรทองเหลืองขนาดใหญ่ นักดนตรีเร่ร่อนแสนพิลึก โทนส้ม-ดำ-ทอง"},
+  {name:"FluteFox",role:"จิ้งจอกนักดนตรี",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-balanced/1781766406743-rvuo64.png",desc:"จิ้งจอกแดงนักดนตรี คล่องแคล่วชอบเต้น สวมเสื้อหางยาวสีดำ เป่าขลุ่ยเงินเรียวยาว เพื่อนคู่หูร่าเริงของ TubaFox โทนแดง-ดำ-เงิน"},
+  {name:"Laughing Stone",role:"ยักษ์หิน ผู้เฝ้าประตู",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-balanced/1781766811835-caytt9.png",desc:"ยักษ์หินแดงร่างมหึมา ตัวเป็นอิฐหินแดงแตกร้าว เขาแหลม ตาเรืองแสงโกรธเกรี้ยว ยิ้มกว้างน่ากลัว ผู้เฝ้าประตูเขาวงกต โทนแดงเลือดหมูและเงา"},
+  {name:"Puffball Dragon",role:"มังกรขนปุย ผู้พิทักษ์เขาวงกต",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-balanced/1781766505459-qhtp0j.png",desc:"มังกรตัวใหญ่ขนปุยฟูสีชมพู-แดงดั่งขนนกและขนสัตว์ ดุร้ายแต่แปลกตา ตาเรืองแสง สัตว์แห่งหิมะและไฟผู้เฝ้าเขาวงกตชั้นลึก โทนชมพู-มาเจนตา-แดงไฟ"}
+];
+
+const scenes = [
+  {name:"The Labaris Homeland",cat:"exterior",tod:"",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-balanced/1781766482235-ti4pe6.png",desc:"บ้านเกิดสวรรค์แห่งลาบาริส ภูเขายอดแหลมเหลี่ยมมุมและวังเทพ ท้องฟ้าซีดมีกลีบดอกไม้แดงปลิว ต้นไม้บิดเบี้ยวโบราณ โทนเหลืองดินอบอุ่นและครีม"},
+  {name:"Endless River",cat:"exterior",tod:"",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-balanced/1781766776293-v3rv4d.png",desc:"แม่น้ำวังวนกว้างใหญ่ น้ำสีเงินเทาหมุนวนระหว่างหน้าผาดำคม หมอกลอยฟุ้ง การข้ามที่น่าครั่นคร้าม โทนเทาเย็นกับขอบหินอุ่น"},
+  {name:"Black Forest",cat:"exterior",tod:"",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-balanced/1781766481669-ipthd0.png",desc:"ป่าต้องมนต์มืดทึบ ต้นไม้สีดำน้ำตาลสูงเหลี่ยมมุม เงาพันกัน แสงลอดสลัว ลึกลับน่าสะพรึง โทนน้ำตาลเข้มและเงา"},
+  {name:"Infinite Forest Maze Gate",cat:"exterior",tod:"",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-balanced/1781766789595-53twrp.png",desc:"เขาวงกตอนุสาวรีย์ กำแพงปราสาทอิฐแดงแตกร้าวและเชิงเทินสร้างเป็นเขาวงกตที่เป็นไปไม่ได้ ประตูปิดผนึกใจกลาง โทนหินแดงเลือดหมูและเงา"},
+  {name:"Twisting Tree Hollows",cat:"exterior",tod:"",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-balanced/1781766782734-p2mq4d.png",desc:"ภายในป่าวงกตที่เปลี่ยนแปลงได้ ลำต้นไม้ขดมหึมามีโพรงกลมเรืองแสงให้เด็กๆ ซ่อนและปีนป่าย อุโมงค์กิ่งไม้คดเคี้ยว โทนน้ำตาลและเหลืองอำพันอุ่น"},
+  {name:"Angry Magma",cat:"exterior",tod:"",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-balanced/1781766669053-c51zkn.png",desc:"ภูเขาไฟหินดำสูงตระหง่าน มีรอยร้าวลาวาเรืองแสงและธารไฟ ประกายไฟลอยในอากาศ ความร้อนรุนแรง โทนดำ-แดงไฟ-ส้ม"},
+  {name:"The Fire Gate",cat:"exterior",tod:"",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-balanced/1781766811368-oyhvr3.png",desc:"ประตูใหญ่ปิดผนึกในหินภูเขาไฟแดง ขอบสลักลายเปลวไฟ รอยต่อเรืองแสงไฟ เปิดได้ด้วยคาถาลาบาริสเท่านั้น โทนแดงไฟ-ทองตัดกับหินมืด"}
+];
+
+const items = [
+  {name:"Lapin Horn",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-balanced/1781766692324-hfceto.png",desc:"แตรทองเหลืองเวทมนตร์ทรงขด เมื่อเป่าจะเรียกฝูงกระต่ายเขายักษ์ออกมา ลายเกลียวประณีต โทนทองอุ่น"},
+  {name:"Bubble Gum",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-balanced/1781767093741-h0udtm.png",desc:"หมากฝรั่งเวทมนตร์ของ Bayu เป่าเป็นฟองสบู่ขนาดใหญ่ระยิบระยับเพื่อปกป้อง สีชมพูโปร่งใส เวทมนตร์ขี้เล่น"},
+  {name:"Fire Torch",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-balanced/1781766811013-gf0nsl.png",desc:"คบเพลิงของ Aiden ที่บรรจุเปลวไฟมีชีวิตของ Fire Eater ไฟแดงส้มสดมีประกายเหลี่ยมคม แหล่งพลังไฟของเขา"},
+  {name:"Labaris Gem",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-balanced/1781766791201-8kxs48.png",desc:"อัญมณีคริสตัลแดงเจียระไนเรืองแสง บรรจุพลังแห่งลาบาริส เต้นเป็นจังหวะด้วยแสงไฟอุ่น วัตถุศักดิ์สิทธิ์ประจำตระกูล"},
+  {name:"Horned Rabbits",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-balanced/1781767096051-li66mr.png",desc:"ฝูงกระต่ายดำตัวใหญ่เพรียวลื่น มีเขาโค้งยาวและฝ่าเท้าสีแดง ถูกเรียกมาเป็นพาหนะวิ่งควบข้ามแม่น้ำไม่สิ้นสุด ว่องไวและมากมาย"}
+];
+
+const shots = [
+  {n:1,preset:"บทเปิด — ครอบครัวเทพแห่งลาบาริสอยู่พร้อมหน้า ในดินแดนสวรรค์รุ่งอรุณ",prompt:"Wide establishing shot of The Labaris Homeland at dawn. King Malkin the tiger-cloaked god-king and Cattle Queen with flowing copper hair stand together; their four children gathered close. Drifting red blossoms, angular spire-mountains, divine peace.",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-task/storyboard/1781779752333-8sw1lx.png",c:["King Malkin","Cattle Queen","Aiden","Dylan","Saya","Bayu"],s:["The Labaris Homeland"],i:[]},
+  {n:2,preset:"Cattle Queen หายสาบสูญ — King Malkin ออกเดินทางตามหาข้ามแม่น้ำด้วยความอาลัย",prompt:"Cattle Queen dissolving into drifting petals and pale light, fading away. King Malkin turns with grief, tiger pelt billowing, striding toward the misty Endless River to search.",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-task/storyboard/1781779495688-golmjy.png",c:["Cattle Queen","King Malkin"],s:["Endless River"],i:[]},
+  {n:3,preset:"ลูกทั้งสี่ตัดสินใจออกตามหาแม่ด้วยตัวเอง ยืนที่ขอบป่า Black Forest อย่างมุ่งมั่น",prompt:"The four siblings stand at the edge of the dark Black Forest, determined faces. Aiden leads, holding the faintly glowing Fire Torch. Brave children silhouetted against tangled black trees.",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-task/storyboard/1781779527621-bm02p7.png",c:["Aiden","Dylan","Saya","Bayu"],s:["Black Forest"],i:["Fire Torch"]},
+  {n:4,preset:"Gwydion พ่อมดยักษ์ปรากฏตัว เล่าเรื่องดินแดนเวทมนตร์ทั้งสามให้เด็กๆ ฟัง",prompt:"The colossal wizard Gwydion towers over the small children, conjuring glowing visions of the Endless River, the Infinite Forest Maze Gate and the Angry Magma volcano in the air. Awe and wonder.",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-task/storyboard/1781779693240-askbex.png",c:["Gwydion the Wizard","Aiden","Dylan","Saya","Bayu"],s:["Black Forest"],i:[]},
+  {n:5,preset:"TubaFox กับ FluteFox สองสุนัขจิ้งจอกนักดนตรี บรรเลงชี้ทางสู่ภูเขาไฟในป่า",prompt:"TubaFox playing a golden brass tuba and FluteFox playing a silver flute, dancing among glowing yellow music notes, pointing the way deeper toward the volcano. Whimsical, musical, jaunty.",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-task/storyboard/1781779804033-9vd8co.png",c:["TubaFox","FluteFox"],s:["Black Forest"],i:[]},
+  {n:6,preset:"Bayu เป่า Lapin Horn เรียกฝูงกระต่ายเขา ทุกคนขี่ข้าม Endless River",prompt:"Little Bayu blows the spiral golden Lapin Horn; a herd of sleek black Horned Rabbits gallops up. The children ride the leaping rabbits across the swirling Endless River, mist spraying.",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-task/storyboard/1781779865513-34ajas.png",c:["Bayu","Aiden","Dylan","Saya"],s:["Endless River"],i:["Lapin Horn","Horned Rabbits"]},
+  {n:7,preset:"มาถึง Infinite Forest — Laughing Stone ยักษ์หินแดงผุดขึ้นขวางประตูเขาวงกต",prompt:"The children arrive before the towering red-brick Infinite Forest Maze Gate. The colossal Laughing Stone ogre rises with glowing angry eyes and a wide menacing grin, blocking the sealed gate.",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-task/storyboard/1781780030008-9t99dl.png",c:["Laughing Stone","Aiden","Dylan","Saya","Bayu"],s:["Infinite Forest Maze Gate"],i:[]},
+  {n:8,preset:'Aiden กลายเป็น Fire Eater เปลวไฟลุกโชน เปิด The Fire Gate ด้วยคาถา "ไฟ-ลา-บา-รีส"',prompt:"Aiden transforms into the Fire Eater, wreathed in vivid ember-red flame, holding the blazing Fire Torch high, hurling fire that unseals The Fire Gate, glowing spell-runes in the air.",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-task/storyboard/1781779975204-ya7csn.png",c:["Aiden","Dylan","Saya","Bayu"],s:["The Fire Gate"],i:["Fire Torch"]},
+  {n:9,preset:"ภายในป่าวิ่งวน — Laughing Stone หลอกจับ Bayu, Bayu ใช้ Bubble Gum สร้างฟองปกป้อง",prompt:"Inside the Twisting Tree Hollows, the shadowy Laughing Stone snatches at tiny Bayu; Bayu blows Bubble Gum into a big shimmering protective bubble. Dylan and Saya climb the branches to help.",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-task/storyboard/1781780000615-5lcba8.png",c:["Laughing Stone","Bayu","Dylan","Saya"],s:["Twisting Tree Hollows"],i:["Bubble Gum"]},
+  {n:10,preset:"Dylan กับ Saya เผชิญหน้า Puffball Dragon มังกรขนปุยสีชมพูแดง บรรเลงดนตรีต่อกร",prompt:"Dylan and Saya stand brave before the huge fluffy pink-and-red Puffball Dragon. Dylan plays his flute, Saya raises her hand, a shimmering Bubble Gum bubble floating between them and the beast.",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-task/storyboard/1781779966011-e0742k.png",c:["Dylan","Saya","Puffball Dragon"],s:["Twisting Tree Hollows"],i:["Bubble Gum"]},
+  {n:11,preset:"King Malkin ปรากฏพร้อม Laughing Stone ที่สงบลง อุ้มลูกๆ ด้วยความรัก กลับมาพบกันอีกครั้ง",prompt:"King Malkin reappears, the now-calm Laughing Stone looming gently behind him, joyfully lifting his children into his strong arms, a warm reunion before the towering red maze walls.",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-task/storyboard/1781780168526-yg4cy8.png",c:["King Malkin","Laughing Stone","Aiden","Dylan","Saya","Bayu"],s:["Infinite Forest Maze Gate"],i:[]},
+  {n:12,preset:"คีย์วิชวลปิดเรื่อง — ครอบครัวมุ่งหน้าหาแม่ Cattle Queen, Labaris Gem เรืองแสง",prompt:"Emotional closing key visual: the family reach toward a distant radiant Cattle Queen glowing at the horizon, the Labaris Gem pulsing warm ember light in Aiden's hand, drifting red blossoms all around.",img:"https://d2xsxph8kpxj0f.cloudfront.net/310419663028912945/gSkvRbMowGLrbC73edwLqY/gen-task/storyboard/1781780287670-l9y7iy.png",c:["Cattle Queen","Aiden","Dylan","Saya","Bayu"],s:["The Labaris Homeland"],i:["Labaris Gem"]}
+];
+
+const e=(s)=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+document.getElementById('char-grid').innerHTML = characters.map(c=>`
+  <div class="card char">
+    <div class="imgwrap"><span class="tag">${e(c.role)}</span><img loading="lazy" src="${c.img}" alt="${e(c.name)}"></div>
+    <div class="body"><div class="name">${e(c.name)}</div><div class="desc">${e(c.desc)}</div></div>
+  </div>`).join('');
+
+document.getElementById('scene-grid').innerHTML = scenes.map(s=>`
+  <div class="card scene">
+    <div class="imgwrap"><span class="tag">${e(s.cat)}</span><img loading="lazy" src="${s.img}" alt="${e(s.name)}"></div>
+    <div class="body"><div class="name">${e(s.name)}</div><div class="desc">${e(s.desc)}</div></div>
+  </div>`).join('');
+
+document.getElementById('item-grid').innerHTML = items.map(i=>`
+  <div class="card item">
+    <div class="imgwrap"><img loading="lazy" src="${i.img}" alt="${e(i.name)}"></div>
+    <div class="body"><div class="name">${e(i.name)}</div><div class="desc">${e(i.desc)}</div></div>
+  </div>`).join('');
+
+document.getElementById('shot-grid').innerHTML = shots.map(sh=>`
+  <div class="shot">
+    <div class="sb"><span class="num">${sh.n}</span><img loading="lazy" src="${sh.img}" alt="Shot ${sh.n}"></div>
+    <div class="info">
+      <span class="status">Storyboard Ready</span>
+      <div class="preset">${e(sh.preset)}</div>
+      <div class="prompt">${e(sh.prompt)}</div>
+      <div class="refs">
+        ${sh.c.map(x=>`<span class="ref c">@${e(x)}</span>`).join('')}
+        ${sh.s.map(x=>`<span class="ref s">#${e(x)}</span>`).join('')}
+        ${sh.i.map(x=>`<span class="ref i">$${e(x)}</span>`).join('')}
+      </div>
+    </div>
+  </div>`).join('');
+</script>
+</body>
+</html>
